@@ -14,7 +14,7 @@ class HelpdeskChat extends Component {
     }
 
     onClickRefresh() {
-        this.actionService.reload();
+        return this.actionService.reload();
     }
 }
 
