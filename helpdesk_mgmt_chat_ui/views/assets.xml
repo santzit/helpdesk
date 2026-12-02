@@ -1,8 +1,0 @@
-<odoo>
-    <template id="assets_frontend" inherit_id="web.assets_backend">
-        <xpath expr="." position="inside">
-            <script type="text/javascript" src="/helpdesk_mgmt_chat_ui/static/src/js/helpdesk_mgmt_chat_ui.js"></script>
-            <link rel="stylesheet" href="/helpdesk_mgmt_chat_ui/static/src/scss/helpdesk_mgmt_chat_ui.scss"/>
-        </xpath>
-    </template>
-</odoo>

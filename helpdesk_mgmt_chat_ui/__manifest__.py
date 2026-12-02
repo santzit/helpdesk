@@ -13,10 +13,15 @@
     ],
     "data": [
         "security/ir.model.access.csv",
-        "views/assets.xml",
         "views/helpdesk_mgmt_chat_ui_views.xml",
         "views/helpdesk_mgmt_chat_ui_templates.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "helpdesk_mgmt_chat_ui/static/src/js/helpdesk_mgmt_chat_ui.js",
+            "helpdesk_mgmt_chat_ui/static/src/scss/helpdesk_mgmt_chat_ui.scss",
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,
