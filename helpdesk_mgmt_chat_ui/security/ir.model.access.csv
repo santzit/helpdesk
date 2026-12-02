@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_chat_ui_user,helpdesk_chat_ui_user,model_helpdesk_chat_ui,,1,0,0,0

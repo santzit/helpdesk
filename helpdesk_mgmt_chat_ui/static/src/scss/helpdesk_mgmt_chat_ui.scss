@@ -1,0 +1,35 @@
+.helpdesk-chat-ui {
+  display: grid;
+  grid-template-columns: 320px 1fr 280px;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.helpdesk-chat-panel {
+  border: 1px solid #dde2e6;
+  border-radius: 0.5rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+}
+
+.helpdesk-chat-panel__header {
+  padding: 0.8rem;
+  border-bottom: 1px solid #e4e7ea;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.helpdesk-chat-panel__body {
+  padding: 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+@media (max-width: 1200px) {
+  .helpdesk-chat-ui {
+    grid-template-columns: 1fr;
+  }
+}

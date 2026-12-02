@@ -1,0 +1,15 @@
+<odoo>
+    <record id="action_helpdesk_chat_ui" model="ir.actions.client">
+        <field name="name">Helpdesk chat</field>
+        <field name="tag">helpdesk_mgmt_chat_ui.chat</field>
+    </record>
+
+    <menuitem
+        id="helpdesk_chat_ui_menu"
+        name="helpdesk-chat-tickets"
+        parent="helpdesk_ticket_menu"
+        action="action_helpdesk_chat_ui"
+        sequence="15"
+        groups="helpdesk_mgmt.group_helpdesk_user"
+    />
+</odoo>
