@@ -7,8 +7,8 @@
     <menuitem
         id="helpdesk_chat_ui_menu"
         name="helpdesk-chat-tickets"
-        parent="helpdesk_ticket_menu"
-        action="action_helpdesk_chat_ui"
+        parent="helpdesk_mgmt.helpdesk_ticket_menu"
+        action="helpdesk_mgmt_chat_ui.action_helpdesk_chat_ui"
         sequence="15"
         groups="helpdesk_mgmt.group_helpdesk_user"
     />
