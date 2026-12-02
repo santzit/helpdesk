@@ -1,25 +1,21 @@
-odoo.define(helpdesk_mgmt_chat_ui.HelpdeskChat, function (require) {
-    use strict;
+/** @odoo-module **/
 
-    const AbstractAction = require(web.AbstractAction);
-    const actionRegistry = require(web.action_registry);
+import { Component } from @odoo/owl;
+import { registry } from @web/core/registry;
+import { useService } from @web/core/utils/hooks;
 
-    const HelpdeskChat = AbstractAction.extend({
-        template: helpdesk_mgmt_chat_ui.ChatView,
-        events: {
-            click .helpdesk-chat-refresh: _onClickRefresh,
-        },
-        init: function () {
-            this._super.apply(this, arguments);
-            this.selectedTicketId = false;
-        },
-        start: function () {
-            return this._super.apply(this, arguments);
-        },
-        _onClickRefresh: function () {
-            this.on_reload();
-        },
-    });
+class HelpdeskChat extends Component {
+    static template = helpdesk_mgmt_chat_ui.ChatView;
 
-    actionRegistry.add(helpdesk_mgmt_chat_ui.chat, HelpdeskChat);
-});
+    setup() {
+        this.orm = useService(orm);
+        this.actionService = useService(action);
+        this.selectedTicketId = null;
+    }
+
+    onClickRefresh() {
+        this.actionService.reload();
+    }
+}
+
+registry.category(actions).add(helpdesk_mgmt_chat_ui.chat, HelpdeskChat);
