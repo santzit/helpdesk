@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="helpdesk_mgmt_chat_ui.ChatView" owl="1">
+        <div class="helpdesk-chat-ui">
+            <div class="helpdesk-chat-panel helpdesk-chat-panel__tickets">
+                <div class="helpdesk-chat-panel__header">
+                    <h3>Ticket Inbox</h3>
+                    <button type="button" class="btn btn-secondary helpdesk-chat-refresh" t-on-click="onClickRefresh">Refresh</button>
+                </div>
+                <div class="helpdesk-chat-panel__body">
+                    <p>Loading tickets…</p>
+                </div>
+            </div>
+            <div class="helpdesk-chat-panel helpdesk-chat-panel__conversation">
+                <div class="helpdesk-chat-panel__header">
+                    <h3>Conversation</h3>
+                </div>
+                <div class="helpdesk-chat-panel__body">
+                    <p>Select a ticket to load the chat timeline and composer.</p>
+                </div>
+            </div>
+            <div class="helpdesk-chat-panel helpdesk-chat-panel__details">
+                <div class="helpdesk-chat-panel__header">
+                    <h3>Customer &amp; Ticket</h3>
+                </div>
+                <div class="helpdesk-chat-panel__body">
+                    <p>Ticket and customer details will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
