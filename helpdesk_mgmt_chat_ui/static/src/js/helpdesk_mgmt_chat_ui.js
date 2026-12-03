@@ -13,7 +13,7 @@ class HelpdeskChat extends Component {
             tickets: [],
             loading: true,
             error: null,
-            selectedTicket: null,
+            selectedTicketId: null,
         });
         this.loadTickets();
     }
@@ -21,7 +21,7 @@ class HelpdeskChat extends Component {
     async loadTickets() {
         this.state.loading = true;
         this.state.error = null;
-        const preservedTicketId = this.state.selectedTicket && this.state.selectedTicket.id;
+        const preservedTicketId = this.state.selectedTicketId;
         try {
             const tickets = await this.orm.searchRead(
                 'helpdesk.ticket',
@@ -41,13 +41,13 @@ class HelpdeskChat extends Component {
             );
             this.state.tickets = tickets;
             if (preservedTicketId) {
-                this.state.selectedTicket =
-                    tickets.find((ticket) => ticket.id === preservedTicketId) || null;
+                const exists = tickets.some((ticket) => ticket.id === preservedTicketId);
+                this.state.selectedTicketId = exists ? preservedTicketId : null;
             }
         } catch (error) {
             this.state.error = error;
             this.state.tickets = [];
-            this.state.selectedTicket = null;
+            this.state.selectedTicketId = null;
         } finally {
             this.state.loading = false;
         }
@@ -58,8 +58,13 @@ class HelpdeskChat extends Component {
     }
 
     selectTicket(ticketId) {
-        const ticket = this.state.tickets.find((record) => record.id === ticketId);
-        this.state.selectedTicket = ticket || null;
+        this.state.selectedTicketId = ticketId;
+    }
+
+    get selectedTicket() {
+        return this.state.tickets.find(
+            (ticket) => ticket.id === this.state.selectedTicketId
+        );
     }
 }
 
