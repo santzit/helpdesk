@@ -42,8 +42,8 @@
                     <h3>Conversation</h3>
                 </div>
                 <div class="helpdesk-chat-panel__body">
-                    <t t-if="selectedTicket">
-                        <p>Conversation timeline for <strong t-esc="selectedTicket.name"/> will go here.</p>
+                    <t t-if="state.selectedTicket">
+                        <p>Conversation timeline for <strong t-esc="state.selectedTicket.name"/> will go here.</p>
                     </t>
                     <t t-else="">
                         <p>Select a ticket to load the chat timeline and composer.</p>
@@ -55,12 +55,12 @@
                     <h3>Customer &amp; Ticket</h3>
                 </div>
                 <div class="helpdesk-chat-panel__body">
-                    <t t-if="selectedTicket">
-                        <p><em>Ticket</em>: <strong t-esc="selectedTicket.name"/></p>
-                        <p><em>Contact</em>: <t t-if="selectedTicket.partner_id" t-esc="selectedTicket.partner_id[1]"/></p>
-                        <p t-if="selectedTicket.priority"><em>Priority</em>: <t t-esc="selectedTicket.priority"/></p>
-                        <p t-if="selectedTicket.stage_id"><em>Stage</em>: <t t-esc="selectedTicket.stage_id[1]"/></p>
-                        <p t-if="selectedTicket.team_id"><em>Team</em>: <t t-esc="selectedTicket.team_id[1]"/></p>
+                    <t t-if="state.selectedTicket">
+                        <p><em>Ticket</em>: <strong t-esc="state.selectedTicket.name"/></p>
+                        <p><em>Contact</em>: <t t-if="state.selectedTicket.partner_id" t-esc="state.selectedTicket.partner_id[1]"/></p>
+                        <p t-if="state.selectedTicket.priority"><em>Priority</em>: <t t-esc="state.selectedTicket.priority"/></p>
+                        <p t-if="state.selectedTicket.stage_id"><em>Stage</em>: <t t-esc="state.selectedTicket.stage_id[1]"/></p>
+                        <p t-if="state.selectedTicket.team_id"><em>Team</em>: <t t-esc="state.selectedTicket.team_id[1]"/></p>
                     </t>
                     <t t-else="">
                         <p>Ticket and customer details will appear here.</p>
