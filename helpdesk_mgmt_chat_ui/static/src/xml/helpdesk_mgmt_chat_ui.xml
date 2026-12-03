@@ -17,7 +17,7 @@
                     <t t-elif="state.tickets.length === 0">
                         <p>No tickets found.</p>
                     </t>
-                    <div t-else class="helpdesk-ticket-list">
+                    <div t-else="" class="helpdesk-ticket-list">
                         <t t-foreach="state.tickets" t-as="ticket" t-key="ticket.id">
                             <button type="button" class="helpdesk-ticket" t-att-class="ticket.id === selectedTicketId and 'helpdesk-ticket is-selected' or 'helpdesk-ticket'" t-on-click="() => selectTicket(ticket.id)">
                                 <div class="helpdesk-ticket__title">
@@ -45,7 +45,7 @@
                     <t t-if="selectedTicket">
                         <p>Conversation timeline for <strong t-esc="selectedTicket.name"/> will go here.</p>
                     </t>
-                    <t t-else>
+                    <t t-else="">
                         <p>Select a ticket to load the chat timeline and composer.</p>
                     </t>
                 </div>
@@ -62,7 +62,7 @@
                         <p t-if="selectedTicket.stage_id"><em>Stage</em>: <t t-esc="selectedTicket.stage_id[1]"/></p>
                         <p t-if="selectedTicket.team_id"><em>Team</em>: <t t-esc="selectedTicket.team_id[1]"/></p>
                     </t>
-                    <t t-else>
+                    <t t-else="">
                         <p>Ticket and customer details will appear here.</p>
                     </t>
                 </div>
