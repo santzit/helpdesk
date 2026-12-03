@@ -13,8 +13,8 @@ class HelpdeskChat extends Component {
             tickets: [],
             loading: true,
             error: null,
+            selectedTicketId: null,
         });
-        this.selectedTicketId = null;
         this.loadTickets();
     }
 
@@ -52,7 +52,13 @@ class HelpdeskChat extends Component {
     }
 
     selectTicket(ticketId) {
-        this.selectedTicketId = ticketId;
+        this.state.selectedTicketId = ticketId;
+    }
+
+    get selectedTicket() {
+        return this.state.tickets.find(
+            (ticket) => ticket.id === this.state.selectedTicketId
+        );
     }
 }
 

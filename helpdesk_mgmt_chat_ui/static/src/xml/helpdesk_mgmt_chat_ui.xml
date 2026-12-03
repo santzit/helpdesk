@@ -19,7 +19,7 @@
                     </t>
                     <div t-else="" class="helpdesk-ticket-list">
                         <t t-foreach="state.tickets" t-as="ticket" t-key="ticket.id">
-                            <button type="button" class="helpdesk-ticket" t-att-class="ticket.id === selectedTicketId and 'helpdesk-ticket is-selected' or 'helpdesk-ticket'" t-on-click="() => selectTicket(ticket.id)">
+                            <button type="button" class="helpdesk-ticket" t-att-class="ticket.id === state.selectedTicketId and 'helpdesk-ticket is-selected' or 'helpdesk-ticket'" t-on-click="selectTicket(ticket.id)">
                                 <div class="helpdesk-ticket__title">
                                     <strong t-esc="ticket.name"/> <span class="text-muted">#<t t-esc="ticket.id"/></span>
                                 </div>
