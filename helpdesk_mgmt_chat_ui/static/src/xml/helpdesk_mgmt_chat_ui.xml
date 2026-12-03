@@ -7,8 +7,34 @@
                     <h3>Ticket Inbox</h3>
                     <button type="button" class="btn btn-secondary helpdesk-chat-refresh" t-on-click="onClickRefresh">Refresh</button>
                 </div>
-                <div class="helpdesk-chat-panel__body">
-                    <p>Loading tickets…</p>
+                <div class="helpdesk-chat-panel__body helpdesk-chat-panel__body--tickets">
+                    <t t-if="state.loading">
+                        <p>Loading tickets…</p>
+                    </t>
+                    <t t-elif="state.error">
+                        <p class="text-danger">Error loading tickets: <t t-esc="state.error.message"/></p>
+                    </t>
+                    <t t-elif="state.tickets.length === 0">
+                        <p>No tickets found.</p>
+                    </t>
+                    <div t-else class="helpdesk-ticket-list">
+                        <t t-foreach="state.tickets" t-as="ticket" t-key="ticket.id">
+                            <button type="button" class="helpdesk-ticket" t-att-class="ticket.id === selectedTicketId and 'helpdesk-ticket is-selected' or 'helpdesk-ticket'" t-on-click="() => selectTicket(ticket.id)">
+                                <div class="helpdesk-ticket__title">
+                                    <strong t-esc="ticket.name"/> <span class="text-muted">#<t t-esc="ticket.id"/></span>
+                                </div>
+                                <div class="helpdesk-ticket__meta">
+                                    <span t-if="ticket.partner_id"><t t-esc="ticket.partner_id[1]"/></span>
+                                    <span t-if="ticket.stage_id" class="badge bg-light text-dark"> <t t-esc="ticket.stage_id[1]"/> </span>
+                                    <span t-if="ticket.priority" class="helpdesk-ticket__priority">Priority: <t t-esc="ticket.priority"/></span>
+                                </div>
+                                <div class="helpdesk-ticket__footer">
+                                    <span t-if="ticket.team_id">Team: <t t-esc="ticket.team_id[1]"/></span>
+                                    <span t-if="ticket.user_id">Assigned to: <t t-esc="ticket.user_id[1]"/></span>
+                                </div>
+                            </button>
+                        </t>
+                    </div>
                 </div>
             </div>
             <div class="helpdesk-chat-panel helpdesk-chat-panel__conversation">
@@ -16,7 +42,12 @@
                     <h3>Conversation</h3>
                 </div>
                 <div class="helpdesk-chat-panel__body">
-                    <p>Select a ticket to load the chat timeline and composer.</p>
+                    <t t-if="selectedTicket">
+                        <p>Conversation timeline for <strong t-esc="selectedTicket.name"/> will go here.</p>
+                    </t>
+                    <t t-else>
+                        <p>Select a ticket to load the chat timeline and composer.</p>
+                    </t>
                 </div>
             </div>
             <div class="helpdesk-chat-panel helpdesk-chat-panel__details">
@@ -24,7 +55,16 @@
                     <h3>Customer &amp; Ticket</h3>
                 </div>
                 <div class="helpdesk-chat-panel__body">
-                    <p>Ticket and customer details will appear here.</p>
+                    <t t-if="selectedTicket">
+                        <p><em>Ticket</em>: <strong t-esc="selectedTicket.name"/></p>
+                        <p><em>Contact</em>: <t t-if="selectedTicket.partner_id" t-esc="selectedTicket.partner_id[1]"/></p>
+                        <p t-if="selectedTicket.priority"><em>Priority</em>: <t t-esc="selectedTicket.priority"/></p>
+                        <p t-if="selectedTicket.stage_id"><em>Stage</em>: <t t-esc="selectedTicket.stage_id[1]"/></p>
+                        <p t-if="selectedTicket.team_id"><em>Team</em>: <t t-esc="selectedTicket.team_id[1]"/></p>
+                    </t>
+                    <t t-else>
+                        <p>Ticket and customer details will appear here.</p>
+                    </t>
                 </div>
             </div>
         </div>
